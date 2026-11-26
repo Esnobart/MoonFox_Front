@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchProducts, fetchProductById, updateProduct } from "./operations.js";
+import { actOnSubmission } from '../submissions/operations.js';
 
 const productsSlice = createSlice({
   name: "products",
@@ -23,6 +24,15 @@ const productsSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(actOnSubmission.fulfilled, (state, action) => {
+        const product = action.payload.product;
+        if (!product) return;
+        const index = state.products.findIndex((item) => item._id === product._id);
+        if (index < 0) state.products.push(product);
+        else state.products[index] = product;
+        state.listRequestId = null;
+        state.loading = false;
+      })
       .addCase(updateProduct.fulfilled, (state, action) => {
         const product = action.payload.product;
         state.products = state.products.map((item) => item._id === product._id ? product : item);

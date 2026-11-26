@@ -25,6 +25,7 @@ import {
   userData,
 } from "../../../redux/users/selectors.js";
 import ImageUploadField from "../../Components/ImageUploadField/ImageUploadField.jsx";
+import { ensureProductImage } from "../../utils/generateProductImage.js";
 import { updateGuestBasketProduct } from "../../utils/guestBasket.js";
 import css from "./EditProductPage.module.css";
 
@@ -110,7 +111,7 @@ function ProductEditForm({ product, optionsRejected }) {
       const { product: savedProduct } = await dispatch(
         updateProduct({
           productId: product._id,
-          values,
+          values: await ensureProductImage(values),
           version: product.__v ?? 0,
         }),
       ).unwrap();
@@ -189,7 +190,7 @@ function ProductEditForm({ product, optionsRejected }) {
           render={({ field }) => (
             <ImageUploadField
               images={field.value}
-              onChange={field.onChange}
+              onChange={(images) => { field.onChange(images); clearErrors('images'); }}
               maxImages={maxProductImages}
               label="Product photos"
             />

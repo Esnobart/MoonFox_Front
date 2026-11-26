@@ -1,0 +1,56 @@
+.header, .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header { padding: 12px 16px; border-bottom: 1px solid var(--color-border-subtle); }
+.header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.headerActions { display: flex; align-items: center; gap: 8px; }
+.meta { color: var(--color-text-secondary); font-size: 11px; line-height: 1.5; }
+.close, .readButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.close { font: inherit; font-size: 25px; }
+.close:hover, .readButton:hover { background: var(--color-highlight); color: var(--color-accent); }
+.textButton {
+  min-height: 32px;
+  padding: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.textButton:hover { background: var(--color-highlight); }
+.textButton:disabled, .readButton:disabled { cursor: not-allowed; opacity: .45; }
+.body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.list { list-style: none; padding: 0; margin: 0; }
+.item { display: flex; align-items: start; padding-right: 10px; border-bottom: 1px solid var(--color-border-subtle); }
+.item:last-child { border-bottom: 0; }
+.unread { background: var(--color-highlight); box-shadow: inset 3px 0 var(--color-accent); }
+.itemLink { display: grid; flex: 1; min-width: 0; gap: 5px; padding: 14px 12px 14px 16px; color: var(--color-text); text-decoration: none; }
+.itemLink:hover .itemTitle { color: var(--color-accent); }
+.itemTitle { font-size: 13px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.message { color: var(--color-text-body); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.readButton { margin-top: 10px; }
+.state { padding: 32px 20px; display: grid; justify-items: center; gap: 10px; text-align: center; color: var(--color-text-secondary); font-size: 13px; }
+.pagination { padding: 8px 16px; border-top: 1px solid var(--color-border-subtle); font-size: 11px; color: var(--color-text-secondary); }
+
+@media (max-width: 380px) { .headerActions { gap: 4px; } }

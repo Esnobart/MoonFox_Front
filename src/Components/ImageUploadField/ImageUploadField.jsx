@@ -18,6 +18,15 @@ function ImageUploadField({ images, onChange, maxImages = 5, label = "Photos" })
   const [error, setError] = useState("");
 
   useEffect(() => {
+    for (const url of previewUrls.current) {
+      if (!images.some((image) => image.url === url)) {
+        URL.revokeObjectURL(url);
+        previewUrls.current.delete(url);
+      }
+    }
+  }, [images]);
+
+  useEffect(() => {
     const urls = previewUrls.current;
 
     return () => {

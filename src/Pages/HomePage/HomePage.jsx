@@ -175,7 +175,7 @@ function HomePage() {
 
         <ul
           ref={popularListRef}
-          className={`${css.scrollList} ${css.productsList}`}
+          className={`${css.inner} ${css.scrollList} ${css.productsList}`}
           data-horizontal-scroll
         >
           {popularProducts.map((product) => (
@@ -245,6 +245,8 @@ function HomePage() {
           <ul
             id="home-collections-board"
             className={css.board}
+            data-horizontal-scroll
+            tabIndex={0}
             aria-label="Featured collections"
           >
             {homeCollections.map((collection) => (

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 
 import "./App.css";
@@ -22,6 +22,8 @@ const EditProfilePage = lazy(() =>
 const AdminSubmissionsPage = lazy(() =>
   import("./Pages/AdminSubmissionsPage/AdminSubmissionsPage.jsx"),
 );
+const SubmissionsPage = lazy(() => import('./Pages/SubmissionsPage/SubmissionsPage.jsx'));
+const SubmissionDetailPage = lazy(() => import('./Pages/SubmissionDetailPage/SubmissionDetailPage.jsx'));
 
 function App() {
   const { resolvedTheme } = useTheme();
@@ -93,6 +95,9 @@ function App() {
             />
             <Route path="/profile/:username" element={<ProfilePage />} />
             <Route path="/profile/:username/edit" element={<EditProfilePage />} />
+            <Route path="/submissions" element={<SubmissionsPage />} />
+            <Route path="/submissions/new" element={<Navigate to="/submissions" replace />} />
+            <Route path="/submissions/:submissionId" element={<SubmissionDetailPage />} />
             <Route
               path="/admin/submissions"
               element={<AdminSubmissionsPage />}

@@ -87,8 +87,6 @@ function LoginForm({ onLoginSuccess, onSignupClick, onForgotPasswordClick }) {
           Forgot your password?
         </button>
 
-        <span aria-hidden="true">|</span>
-
         <button type="button" className={css.modalLink} onClick={onSignupClick}>
           Create an account
         </button>

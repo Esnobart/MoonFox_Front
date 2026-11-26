@@ -23,7 +23,6 @@ import {
   isUserLogged,
   userData,
 } from "../../../redux/users/selectors.js";
-import ProductSubmissionModal from "../../Components/Modals/ProductSubmission/ProductSubmissionModal.jsx";
 import { getUserImage } from "../../../redux/users/selectors.js";
 import css from "./ProfilePage.module.css";
 
@@ -223,14 +222,13 @@ function ProfilePage() {
             >
               Edit profile
             </Link>
-            {isCreator && <ProductSubmissionModal />}
-            {isAdmin && (
+            {(isCreator || isAdmin) && (
               <Link
-                to="/admin/submissions"
+                to={isAdmin ? "/admin/submissions" : "/submissions"}
                 state={{ from: location }}
                 className={css.primaryButton}
               >
-                Review submissions
+                Submissions
               </Link>
             )}
             <button

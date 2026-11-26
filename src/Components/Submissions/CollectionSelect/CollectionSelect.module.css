@@ -1,0 +1,19 @@
+.field { display: grid; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600; }
+.control { min-height: 44px; border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+.focused { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.disabled { opacity: .5; cursor: not-allowed; }
+.invalid { border-color: var(--color-danger); }
+.valueContainer { padding: 10px 12px; }
+.input { margin: 0; padding: 0; color: var(--color-text); }
+.value { color: var(--color-text); }
+.placeholder, .indicator { color: var(--color-text-secondary); }
+.indicator { padding: 8px; }
+.menu { z-index: 5; margin-top: 6px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); box-shadow: var(--shadow-popover); overflow: hidden; }
+.menuList { padding: 4px; }
+.option { padding: 9px 12px; border-radius: 4px; color: var(--color-text); font-weight: 400; overflow-wrap: anywhere; cursor: pointer; }
+.highlighted { background: var(--color-surface-hover); }
+.selected { background: var(--color-highlight); color: var(--color-accent); }
+.message { padding: 16px 12px; color: var(--color-text-secondary); font-weight: 400; }
+.error { margin: 0; color: var(--color-danger); font-size: 14px; font-weight: 400; }
+.retry { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hint { margin: 0; color: var(--color-text-secondary); font-size: 12px; font-weight: 400; line-height: 1.5; }

@@ -108,3 +108,10 @@
         font-size: 13px;
     }
 }
+
+@media (max-width: 380px) {
+    .headerTitle { font-size: 20px; }
+    .headerLogo { width: 26px; height: 26px; }
+    .headerLogoContainer { gap: 4px; }
+    .headerButtons { gap: 2px; }
+}

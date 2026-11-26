@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 
 import AuthModal from "../Modals/Auth/AuthModal.jsx";
 import Basket from "../Modals/Basket/Basket.jsx";
-import ThemeSwitcher from "../ThemeSwitcher/ThemeSwitcher.jsx";
+import ThemeSwitcher from "../Popovers/ThemeSwitcher/ThemeSwitcher.jsx";
+import NotificationsPopover from '../Popovers/Notifications/NotificationsPopover.jsx';
 import HeaderIcon from "./HeaderIcon.jsx";
 import iconCss from "./HeaderIconButton.module.css";
 import {
@@ -53,6 +54,7 @@ function Header({ resetToken, onResetPasswordSuccess }) {
 
       <div className={css.headerButtons}>
         <ThemeSwitcher />
+        {!authIsRefreshing && isLogged && ['Creator', 'Admin'].includes(user.role) && <NotificationsPopover key={user._id} />}
         {authIsRefreshing && !resetToken ? (
           <button
             type="button"

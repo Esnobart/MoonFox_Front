@@ -176,8 +176,14 @@
 }
 
 .modalLinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px 16px;
     margin-top: 16px;
     font-size: 14px;
+    line-height: 1.5;
     color: var(--color-text);
     text-align: center;
 }
@@ -185,15 +191,19 @@
 .modalLink {
     padding: 0;
     border: none;
-    background-color: var(--color-page);
-    color: var(--color-text);
+    background: transparent;
+    color: color-mix(in srgb, var(--color-text) 65%, var(--color-accent) 35%);
+    font: inherit;
+    letter-spacing: inherit;
     text-decoration: none;
-    margin: 0 4px;
+    text-underline-offset: 0.15em;
+    margin: 0;
     cursor: pointer;
-    font-size: 16px;
 }
 
-.modalLink:hover {
+.modalLink:hover,
+.modalLink:focus-visible {
+    color: var(--color-accent);
     text-decoration: underline;
 }
 
@@ -210,9 +220,8 @@
 }
 
 .modalText {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    text-align: center;
+    line-height: 1.5;
 }
 
 .close {

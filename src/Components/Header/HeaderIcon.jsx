@@ -20,6 +20,7 @@ export default function HeaderIcon({ name }) {
       {name === "basket" && (
         <path d="m7 9 5-6 5 6M3 9h18l-2 11H5ZM9 12l.5 5m5.5-5-.5 5" />
       )}
+      {name === 'notifications' && <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></>}
       {name === "system" && (
         <>
           <rect x="3" y="4" width="18" height="12" rx="2" />

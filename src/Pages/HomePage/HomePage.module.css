@@ -75,12 +75,12 @@
   box-sizing: border-box;
   display: flex;
   gap: clamp(18px, 2vw, 32px);
-  margin: 0;
-  padding: 0 var(--home-gutter) 14px;
+  margin: 0 auto;
+  padding: 0 0 14px;
   overflow-x: auto;
   overflow-y: hidden;
   list-style: none;
-  scroll-padding-inline: var(--home-gutter);
+  scroll-padding-inline: 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -165,7 +165,8 @@
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   background-color: var(--color-surface);
   transition: transform 240ms ease;
 }
@@ -277,53 +278,44 @@
 }
 
 .board {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  column-gap: 6%;
-  row-gap: clamp(56px, 7vw, 120px);
+  --collection-gap: 6%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 29%;
+  align-items: start;
+  column-gap: var(--collection-gap);
   margin: 0;
-  padding: 0;
+  padding: 0 0 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
   list-style: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.board::-webkit-scrollbar {
+  display: none;
 }
 
 .collection {
   --collection-offset: 0px;
   --collection-shift: 0%;
-  flex: 0 0 auto;
-  width: 29%;
   min-width: 0;
   margin-top: var(--collection-offset);
   transform: translateX(var(--collection-shift));
 }
 
-/* Items stay in normal flow so each wrapped row adds to the section height. */
-.collection:nth-child(6n + 1) {
+.collection:nth-child(3n + 1) {
   --collection-offset: clamp(48px, 8vw, 140px);
 }
 
-.collection:nth-child(6n + 2) {
+.collection:nth-child(3n + 2) {
   --collection-shift: 6%;
 }
 
-.collection:nth-child(6n + 3) {
+.collection:nth-child(3n + 3) {
   --collection-offset: clamp(80px, 12vw, 200px);
   --collection-shift: -3%;
-}
-
-.collection:nth-child(6n + 4) {
-  --collection-offset: 24px;
-  --collection-shift: 6%;
-}
-
-.collection:nth-child(6n + 5) {
-  --collection-offset: clamp(64px, 9vw, 160px);
-  --collection-shift: -5%;
-}
-
-.collection:nth-child(6n + 6) {
-  --collection-offset: clamp(32px, 4vw, 72px);
-  --collection-shift: -1%;
 }
 
 .collectionTitle {
@@ -343,7 +335,6 @@
 .products {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* gap: clamp(6px, 0.7vw, 12px); */
   width: 100%;
   margin: 0 0 4px;
   padding: 0;
@@ -371,7 +362,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .collectionButton {
@@ -393,29 +385,10 @@
   outline-offset: 6px;
 }
 
-@media (min-width: 768px) and (max-width: 1279px) {
+@media (max-width: 1023px) {
   .board {
-    column-gap: 14%;
-  }
-
-  .collection {
-    width: 42%;
-  }
-
-  .collection:nth-child(4n + 1) {
-    --collection-shift: 0%;
-  }
-
-  .collection:nth-child(4n + 2) {
-    --collection-shift: -5%;
-  }
-
-  .collection:nth-child(4n + 3) {
-    --collection-shift: 52%;
-  }
-
-  .collection:nth-child(4n + 4) {
-    --collection-shift: -1%;
+    --collection-gap: 12%;
+    grid-auto-columns: 42%;
   }
 
   .collectionTitle {
@@ -423,36 +396,20 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 680px) {
   .board {
-    flex-direction: column;
-    gap: 44px;
+    --collection-gap: 20px;
+    grid-auto-columns: min(85%, 420px);
   }
 
   .collection:nth-child(n) {
-    align-self: flex-start;
-    width: min(92%, 420px);
     margin-top: 0;
     transform: none;
   }
 
-  .collection:nth-child(3n + 2) {
-    align-self: flex-end;
-  }
-
-  .collection:nth-child(3n) {
-    align-self: center;
-  }
-
   .collectionTitle {
-    margin-bottom: 22px;
-    font-size: clamp(30px, 7vw, 42px);
+    font-size: clamp(26px, 7vw, 38px);
   }
-
-  .products {
-    margin-bottom: 20px;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -142,7 +142,7 @@
 
 .imageLink {
   width: 96px;
-  height: 112px;
+  height: 96px;
   display: block;
   background: var(--color-surface-muted);
 }
@@ -152,6 +152,7 @@
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: center;
 }
 
 .productInfo {
@@ -336,7 +337,7 @@
 
   .imageLink {
     width: 78px;
-    height: 94px;
+    height: 78px;
   }
 
   .productHeading {
