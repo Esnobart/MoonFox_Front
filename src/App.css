@@ -14,3 +14,70 @@
   text-align: center;
   color: var(--color-text-secondary);
 }
+
+.Toastify__toast-container.appToasts {
+  --toastify-icon-color-success: var(--color-success);
+  --toastify-icon-color-error: var(--color-danger);
+  --toastify-icon-color-info: var(--color-accent);
+  --toastify-icon-color-warning: var(--color-danger);
+  width: min(352px, 100vw - 32px);
+  left: auto;
+  right: max(16px, env(safe-area-inset-right));
+  top: max(16px, env(safe-area-inset-top));
+}
+
+.appToasts .Toastify__toast {
+  width: 100%;
+  min-height: 54px;
+  margin-bottom: 10px;
+  padding: 14px 48px 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font: 600 14px/1.5 "Manrope", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.appToasts .Toastify__toast-icon {
+  width: 18px;
+  animation: none;
+}
+
+.appToasts .Toastify__close-button {
+  display: grid;
+  place-items: center;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  opacity: 1;
+  color: var(--color-text-secondary);
+}
+
+.appToasts .Toastify__close-button:is(:hover, :focus-visible) {
+  background: var(--color-highlight);
+  color: var(--color-accent);
+}
+
+.appToasts .toastEnter {
+  animation: toastFade 180ms ease-out;
+}
+
+.appToasts .toastExit {
+  animation: toastFade 140ms ease-in reverse forwards;
+}
+
+@keyframes toastFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appToasts :is(.toastEnter, .toastExit) {
+    animation-duration: 1ms;
+  }
+}

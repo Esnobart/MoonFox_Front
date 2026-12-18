@@ -1,13 +1,19 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import { cssTransition, toast, ToastContainer } from "react-toastify";
 
 import "./App.css";
 import Footer from "./Components/Footer/Footer.jsx";
 import Header from "./Components/Header/Header.jsx";
 import { refreshUser } from "../redux/users/operations";
 import { useTheme } from "./theme/ThemeContext.js";
+
+const toastTransition = cssTransition({
+  enter: "toastEnter",
+  exit: "toastExit",
+  collapseDuration: 150,
+});
 
 const CatalogPage = lazy(() => import("./Pages/CatalogPage/CatalogPage.jsx"));
 const HomePage = lazy(() => import("./Pages/HomePage/HomePage.jsx"));
@@ -111,7 +117,9 @@ function App() {
       <ToastContainer
         position="top-right"
         autoClose={3500}
-        hideProgressBar={false}
+        className="appToasts"
+        transition={toastTransition}
+        hideProgressBar
         newestOnTop
         closeOnClick
         draggable

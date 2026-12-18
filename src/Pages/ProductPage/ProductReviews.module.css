@@ -1,0 +1,253 @@
+.reviews {
+  grid-column: 1 / -1;
+  order: 4;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 80px);
+  border-top: 1px solid var(--color-border);
+  padding-top: 36px;
+  scroll-margin-top: 100px;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+
+.panel h3 {
+  margin: 0 0 16px;
+  padding: 0;
+  font: 400 26px/1.2 "Alata", sans-serif;
+}
+
+.reviews h2 {
+  margin: 0;
+  font: 400 32px/1.15 "Alata", sans-serif;
+}
+
+.reviews p {
+  margin: 12px 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.average, .reviews b, .stars {
+  color: var(--color-accent);
+}
+
+.average {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.reviews article {
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 22px 0 10px;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.author:hover strong,
+.author:focus-visible strong {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-highlight);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.avatar img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.reviews time, .reviews small {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.reviews time {
+  margin-left: auto;
+}
+
+.row, .stars {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row {
+  gap: 12px;
+}
+
+.reviews button, .reviews select, .reviews textarea {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  padding: 10px 14px;
+}
+
+.reviews button, .reviews select {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reviews select {
+  display: block;
+  margin-left: auto;
+}
+
+.panel button:first-of-type,
+.reviews button:enabled:hover {
+  background: var(--color-action);
+  color: var(--color-action-text);
+  border-color: var(--color-action);
+}
+
+.reviews .deleteTrigger {
+  color: var(--color-danger);
+}
+
+.confirmDialog[role="alertdialog"] {
+  width: min(420px, calc(100vw - 32px));
+  padding: clamp(20px, 5vw, 32px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.confirmActions button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirmActions button:hover {
+  background: var(--color-surface-hover);
+}
+
+.confirmActions button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.confirmActions button:last-child,
+.reviews .deleteTrigger:enabled:hover {
+  background: var(--color-danger-solid);
+  border-color: var(--color-danger-solid);
+  color: white;
+}
+
+.confirmActions button:last-child:hover {
+  filter: brightness(0.9);
+}
+
+.reviews button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.reviews fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.stars label {
+  position: relative;
+  font-size: 34px;
+  line-height: 44px;
+  width: 44px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.stars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stars label:focus-within {
+  outline: 2px solid currentColor;
+}
+
+.reviews textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.reviews small {
+  display: block;
+  text-align: right;
+  margin: 4px 0 12px;
+}
+
+.reviews [role="alert"] {
+  color: var(--color-danger);
+}
+
+@media (max-width: 720px) {
+  .reviews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviews select {
+    margin-left: 0;
+  }
+
+  .panel:not(:empty) {
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+}

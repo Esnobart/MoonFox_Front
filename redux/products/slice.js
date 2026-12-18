@@ -15,6 +15,13 @@ const productsSlice = createSlice({
     productRequestId: null,
   },
   reducers: {
+    ratingUpdated: (state, { payload: { productId, averageRating, reviewsCount } }) => {
+      const listed = state.products.find((item) => item._id === productId);
+      if (listed) Object.assign(listed, { averageRating, reviewsCount });
+      if (state.tempProduct?._id === productId) {
+        Object.assign(state.tempProduct, { averageRating, reviewsCount });
+      }
+    },
     clearTempProduct: (state) => {
       state.tempProduct = null;
       state.productRequestId = null;
@@ -79,5 +86,5 @@ const productsSlice = createSlice({
   },
 });
 
-export const { clearTempProduct } = productsSlice.actions;
+export const { clearTempProduct, ratingUpdated } = productsSlice.actions;
 export const productsReducer = productsSlice.reducer;

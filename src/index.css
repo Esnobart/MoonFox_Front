@@ -50,11 +50,6 @@
   --shadow-popover: 0 16px 48px rgb(23 19 31 / 14%), 0 2px 8px rgb(23 19 31 / 5%);
   --shadow-modal: 0 24px 80px rgb(8 6 13 / 25%);
   --shadow-drawer: -24px 0 64px rgb(8 6 13 / 18%);
-  --toastify-color-light: var(--color-surface);
-  --toastify-color-dark: var(--color-surface);
-  --toastify-text-color-light: var(--color-text);
-  --toastify-text-color-dark: var(--color-text);
-  --toastify-font-family: "Manrope", sans-serif;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;

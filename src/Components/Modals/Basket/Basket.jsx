@@ -26,6 +26,7 @@ import {
 import api from "../../../../redux/api.js";
 import HeaderIcon from "../../Header/HeaderIcon.jsx";
 import iconCss from "../../Header/HeaderIconButton.module.css";
+import motion from "../DialogMotion.module.css";
 import css from "./Basket.module.css";
 
 const formatPrice = (price) => `€${Number(price || 0).toFixed(2)}`;
@@ -162,9 +163,9 @@ function Basket() {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className={css.dialogOverlay} />
+        <Dialog.Overlay className={`${css.dialogOverlay} ${motion.overlay}`} />
 
-        <Dialog.Content className={css.dialogContent}>
+        <Dialog.Content className={`${css.dialogContent} ${motion.drawer}`}>
           <header className={css.dialogHeader}>
             <div>
               <Dialog.Title className={css.title}>Your basket</Dialog.Title>

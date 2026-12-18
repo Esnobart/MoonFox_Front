@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SubmissionForm from '../../Submissions/SubmissionForm/SubmissionForm.jsx';
 import { submissionPath } from '../../../../redux/submissions/utils.js';
+import motion from "../DialogMotion.module.css";
 import css from './ProductSubmissionModal.module.css';
 
 export default function ProductSubmissionModal() {
@@ -18,8 +19,8 @@ export default function ProductSubmissionModal() {
   return <Dialog.Root open={open} onOpenChange={changeOpen}>
     <Dialog.Trigger asChild><button type="button" className={css.triggerButton}>Add a product</button></Dialog.Trigger>
     <Dialog.Portal>
-      <Dialog.Overlay className={css.overlay} />
-      <Dialog.Content className={css.content} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }} onPointerDownOutside={(event) => { if (busy) event.preventDefault(); }}>
+      <Dialog.Overlay className={`${css.overlay} ${motion.overlay}`} />
+      <Dialog.Content className={`${css.content} ${motion.panel}`} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }} onPointerDownOutside={(event) => { if (busy) event.preventDefault(); }}>
         <p className={css.eyebrow}>Artist workspace</p>
         <Dialog.Title className={css.title}>Add a product</Dialog.Title>
         <Dialog.Description className={css.description}>Save a private draft or submit your work for review.</Dialog.Description>

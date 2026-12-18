@@ -1,0 +1,56 @@
+/* Radix uses distinct animation names to keep closing dialogs mounted. */
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[data-state="open"] {
+    animation: dim 180ms ease-out;
+  }
+
+  .overlay[data-state="closed"] {
+    animation: clear 180ms ease-in forwards;
+  }
+
+  .panel[data-state="open"] {
+    animation: appear 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .panel[data-state="closed"] {
+    animation: disappear 180ms ease-in forwards;
+  }
+
+  .drawer[data-state="open"] {
+    animation: slideIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .drawer[data-state="closed"] {
+    animation: slideOut 180ms ease-in forwards;
+  }
+}
+
+@keyframes dim {
+  from { opacity: 0; }
+}
+
+@keyframes clear {
+  to { opacity: 0; }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.98);
+  }
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.985);
+  }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+}
+
+@keyframes slideOut {
+  to { transform: translateX(100%); }
+}

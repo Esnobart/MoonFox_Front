@@ -95,6 +95,14 @@
   line-height: 0.98;
 }
 
+.ratingLink {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
 .metaList {
   display: grid;
   gap: 10px;

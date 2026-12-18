@@ -26,6 +26,7 @@ import {
 } from "../../../redux/users/selectors.js";
 import { addGuestBasketProduct } from "../../utils/guestBasket.js";
 import css from "./ProductPage.module.css";
+import ProductReviews from "./ProductReviews.jsx";
 
 const formatPrice = (price) => `€${Number(price || 0).toFixed(2)}`;
 
@@ -178,6 +179,11 @@ function ProductPage() {
           <aside className={css.infoPanel}>
             <p className={css.eyebrow}>Official Artist Collab</p>
             <h1 className={css.title}>{product.name}</h1>
+            <a className={css.ratingLink} href="#reviews">
+              {product.reviewsCount
+                ? `★ ${product.averageRating.toFixed(1)} / 5 · ${product.reviewsCount} ${product.reviewsCount === 1 ? "review" : "reviews"}`
+                : "No reviews yet"}
+            </a>
 
             <div className={css.metaList}>
               <Link
@@ -315,6 +321,12 @@ function ProductPage() {
               </div>
             </dl>
           </aside>
+          <ProductReviews
+            key={product._id + ":" + (isLogged && !authIsRefreshing ? user._id : "guest")}
+            product={product}
+            viewer={isLogged && !authIsRefreshing ? user : null}
+            refreshing={authIsRefreshing}
+          />
         </article>
       )}
     </section>

@@ -16,7 +16,6 @@
   inset: 0;
   z-index: 1000;
   background: var(--color-overlay);
-  animation: fadeIn 160ms ease-out;
 }
 
 .content {
@@ -34,7 +33,6 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-modal);
   transform: translate(-50%, -50%);
-  animation: appear 180ms ease-out;
 }
 
 .eyebrow {
@@ -82,19 +80,6 @@
 .closeButton:hover,
 .closeButton:focus-visible {
   color: var(--color-accent);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translate(-50%, calc(-50% + 10px));
-  }
 }
 
 @media (max-width: 520px) {

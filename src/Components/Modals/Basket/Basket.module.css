@@ -28,7 +28,6 @@
   z-index: 1000;
   background: var(--color-overlay);
   backdrop-filter: blur(2px);
-  animation: overlayIn 180ms ease-out;
 }
 
 .dialogContent {
@@ -45,7 +44,6 @@
   background: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--shadow-drawer);
-  animation: drawerIn 220ms ease-out;
 }
 
 .dialogHeader {
@@ -307,18 +305,6 @@
   background: var(--color-action-hover);
 }
 
-@keyframes overlayIn {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes drawerIn {
-  from {
-    transform: translateX(100%);
-  }
-}
-
 @media (max-width: 560px) {
   .dialogHeader {
     min-height: 80px;
@@ -350,12 +336,5 @@
 
   .dialogFooter {
     padding: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dialogOverlay,
-  .dialogContent {
-    animation: none;
   }
 }
