@@ -446,3 +446,13 @@
     max-width: none;
   }
 }
+
+.related {
+  grid-column: 1 / -1;
+  order: 5;
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 32px;
+}
+.related > h2 { margin: 0 0 24px; font: 400 32px/1.2 "Alata", sans-serif; }

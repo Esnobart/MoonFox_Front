@@ -1,3 +1,4 @@
+import { ProductPhoto, ProductPrice } from "../../Components/Product/ProductDisplay.jsx";
 import { useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,7 +27,6 @@ import {
 import { getUserImage } from "../../../redux/users/selectors.js";
 import css from "./ProfilePage.module.css";
 
-const formatPrice = (price) => `€${Number(price || 0).toFixed(2)}`;
 const normalizeUsername = (username = "") => username.trim().toLowerCase();
 
 function ProductGrid({ products, location, emptyMessage }) {
@@ -37,23 +37,19 @@ function ProductGrid({ products, location, emptyMessage }) {
   return (
     <ul className={css.productsList}>
       {products.map((product) => (
-        <li key={product._id} className={css.productCard}>
+        <li data-product-card key={product._id} className={css.productCard}>
           <Link
             to={`/products/${product._id}`}
             state={{ from: location }}
             className={css.productLink}
           >
-            <img
-              src={product.images?.[0] || "/images/product-placeholder.svg"}
-              alt={product.name}
-              className={css.productImage}
-            />
+            <ProductPhoto product={product} />
             <div className={css.productInfo}>
               <div>
                 <h3>{product.name}</h3>
                 <p>{product.collectionName?.name || "Independent work"}</p>
               </div>
-              <strong>{formatPrice(product.price)}</strong>
+              <strong><ProductPrice product={product} /></strong>
             </div>
           </Link>
         </li>
@@ -130,15 +126,6 @@ function ProfilePage() {
     };
   }, [currentUser.role, dispatch, isAuthRefreshing, isOwnProfile, username]);
 
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-      return;
-    }
-
-    navigate("/catalog", { replace: true });
-  };
-
   const handleLogout = async () => {
     try {
       await dispatch(logOut()).unwrap();
@@ -164,21 +151,21 @@ function ProfilePage() {
     );
   }
 
+  const banner = (isCreator || isAdmin) && getUserImage(profile.avatar, 3);
+  const x = isCreator && profile.socials?.x;
+  const handle = x && x.isViewing !== false && /^[a-zA-Z0-9_]{1,15}$/.test(x.username || "") && x.username;
   const profilePhoto = getUserImage(profile.avatar);
   const initial = profile.username.charAt(0).toUpperCase();
   const displayRole = isCreator ? "Artist" : profile.role;
 
   return (
-    <section className={css.page}>
+    <section className={banner ? `${css.page} ${css.withBanner}` : css.page}>
       <Helmet>
         <title>{`MoonFox | ${profile.username}`}</title>
       </Helmet>
 
-      <button type="button" className={css.backButton} onClick={handleBack}>
-        Back
-      </button>
-
       <header className={css.profileHeader}>
+        {banner && <img src={banner} className={css.profileBanner} alt="" />}
         <div className={css.profileIdentity}>
           {isOwnProfile ? (
             <Link
@@ -208,6 +195,12 @@ function ProfilePage() {
           <div className={css.identity}>
             <p className={css.role}>{displayRole}</p>
             <h1>{profile.username}</h1>
+            {handle && (
+              <a className={css.social} href={"https://x.com/" + handle}
+                target="_blank" rel="noopener noreferrer" aria-label={"Follow @" + handle + " on X"}>
+                𝕏 {"@" + handle} ↗
+              </a>
+            )}
             {isOwnProfile && (
               <p className={css.privateDetail}>{currentUser.email}</p>
             )}
@@ -272,7 +265,7 @@ function ProfilePage() {
         </section>
       )}
 
-      {isOwnProfile && (
+      {isOwnProfile && wishlist.length > 0 && (
         <section className={css.profileSection}>
           <div className={css.sectionHeader}>
             <div>

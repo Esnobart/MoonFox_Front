@@ -1,3 +1,4 @@
+import { ProductPhoto, ProductPrice } from "../../Components/Product/ProductDisplay.jsx";
 import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { useDispatch, useSelector } from "react-redux";
@@ -179,23 +180,14 @@ function HomePage() {
           data-horizontal-scroll
         >
           {popularProducts.map((product) => (
-            <li className={css.productItem} key={product._id}>
+            <li data-product-card className={css.productItem} key={product._id}>
               <div className={css.productCard}>
                 <Link
                   to={`/products/${product._id}`}
                   state={{ from: location }}
                   className={css.productImageLink}
                 >
-                  <img
-                    className={css.productImage}
-                    src={
-                      product.images?.[0] || "/images/product-placeholder.svg"
-                    }
-                    alt={product.name}
-                    width="320"
-                    height="320"
-                    decoding="async"
-                  />
+                  <ProductPhoto product={product} />
                 </Link>
 
                 <div className={css.productInfo}>
@@ -221,7 +213,7 @@ function HomePage() {
                     {product.collectionName?.name || "Independent work"}
                   </Link>
                   <p className={css.productPrice}>
-                    {`€${Number(product.price || 0).toFixed(2)}`}
+                    <ProductPrice product={product} />
                   </p>
                 </div>
               </div>
@@ -258,24 +250,13 @@ function HomePage() {
                   aria-label={`${collection.name} products`}
                 >
                   {collection.products.slice(0, 4).map((product) => (
-                    <li className={css.product} key={product._id}>
+                    <li data-product-card className={css.product} key={product._id}>
                       <Link
                         to={`/products/${product._id}`}
                         state={{ from: location }}
                         className={css.productLink}
                       >
-                        <img
-                          src={
-                            product.images?.[0] ||
-                            "/images/product-placeholder.svg"
-                          }
-                          alt={product.name}
-                          className={css.productImage}
-                          loading="lazy"
-                          decoding="async"
-                          width="320"
-                          height="320"
-                        />
+                        <ProductPhoto product={product} />
                       </Link>
                     </li>
                   ))}

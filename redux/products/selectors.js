@@ -1,9 +1,12 @@
+import { priceCents, discountOf } from "./pricing.js";
 import { createSelector } from "@reduxjs/toolkit";
 
 // Keep these values aligned with the product type enum in the API.
 export const PRODUCT_TYPES = [
   "Polaroids",
   "Stickers",
+  "Sticker Packs",
+  "Bundles",
   "Pins",
   "Keychains",
   "Posters",
@@ -22,7 +25,7 @@ const filterCatalogProducts = (products, filters = {}) => {
   const collection = normalize(filters.collection);
   const productType = normalize(filters.productType);
 
-  return sortByPopularity(
+  const result = sortByPopularity(
     products.filter((product) => {
       const authorName = product.author?.username || "Unknown artist";
       const collectionName = product.collectionName?.name || "Independent work";
@@ -32,6 +35,7 @@ const filterCatalogProducts = (products, filters = {}) => {
       );
 
       return (
+        (!filters.sale || discountOf(product) > 0) &&
         (!search || searchableText.includes(search)) &&
         (!author || normalize(authorName) === author) &&
         (!collection || normalize(collectionName) === collection) &&
@@ -39,6 +43,9 @@ const filterCatalogProducts = (products, filters = {}) => {
       );
     }),
   );
+  if (filters.sort === "asc") result.sort((a, b) => priceCents(a) - priceCents(b));
+  if (filters.sort === "desc") result.sort((a, b) => priceCents(b) - priceCents(a));
+  return result;
 };
 
 const rankCatalogGroups = (groups) =>
@@ -152,5 +159,32 @@ export const catalogProductGroups = createSelector(
         }))
         .filter((group) => group.products.length > 0),
     );
+  },
+);
+
+// Prefer the same collection, then artist, product type and similar prices.
+export const relatedProducts = createSelector(
+  [fetchedProducts, fetchedTempProduct],
+  (products, current) => {
+    if (!current) return [];
+    const price = priceCents(current);
+    return products
+      .filter((item) => item._id !== current._id && item.inStock > 0)
+      .map((item) => {
+        const collection = current.collectionName?._id;
+        const artist = current.author?._id;
+        const type = getProductType(current);
+        const distance = Math.abs(priceCents(item) - price);
+        const score =
+          (collection && collection === item.collectionName?._id ? 8 : 0) +
+          (artist && artist === item.author?._id ? 4 : 0) +
+          (type !== "Other" && type === getProductType(item) ? 2 : 0);
+        return { item, score, distance };
+      })
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score || a.distance - b.distance ||
+        (b.item.popular || 0) - (a.item.popular || 0))
+      .slice(0, 4)
+      .map(({ item }) => item);
   },
 );

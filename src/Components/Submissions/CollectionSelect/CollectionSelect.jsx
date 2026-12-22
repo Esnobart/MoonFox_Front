@@ -21,7 +21,7 @@ const classes = {
   loadingMessage: () => css.message,
 };
 
-export default function CollectionSelect({ value, onChange, onBlur, inputRef, initialCollection, disabled, error }) {
+export default function CollectionSelect({ value, onChange, onBlur, inputRef, initialCollection, disabled, error, direct = false }) {
   const dispatch = useDispatch();
   const id = useId();
   const [input, setInput] = useState('');
@@ -97,7 +97,7 @@ export default function CollectionSelect({ value, onChange, onBlur, inputRef, in
         getOptionValue={(option) => option._id || 'new:' + option.newCollectionName}
         getNewOptionData={(text) => ({ name: normalizeCollectionName(text), newCollectionName: normalizeCollectionName(text), __isNew__: true })}
         formatOptionLabel={(option, { context }) => option.newCollectionName && context === 'menu'
-          ? 'Propose new collection: ' + option.name : option.name}
+          ? (direct ? 'Create collection: ' : 'Propose new collection: ') + option.name : option.name}
         isValidNewOption={(text, _value, available) => {
           const name = normalizeCollectionName(text);
           return name.length > 0 && name.length <= MAX_COLLECTION_NAME_LENGTH && !available.some((option) => normalizeCollectionName(option.name).toLowerCase() === name.toLowerCase());
@@ -129,7 +129,7 @@ export default function CollectionSelect({ value, onChange, onBlur, inputRef, in
         unstyled
         classNames={{ ...classes, control: ({ isFocused, isDisabled }) => `${css.control} ${isFocused ? css.focused : ''} ${isDisabled ? css.disabled : ''} ${error ? css.invalid : ''}` }}
       />
-      <p className={css.hint} id={id + '-hint'}>New collections are created after an administrator approves the product.</p>
+      <p className={css.hint} id={id + '-hint'}>{direct ? 'New collections are created when you save this product.' : 'New collections are created after an administrator approves the product.'}</p>
       {message && (
         <p className={css.error} id={`${id}-error`} role="alert">
           {message}{' '}

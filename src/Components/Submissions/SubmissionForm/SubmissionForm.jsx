@@ -84,8 +84,9 @@ export default function SubmissionForm({ submission, onSaved, onDirtyChange, onB
     {conflict && <div className={css.notice} role="alert"><p>This submission changed. Load the latest version before saving again.</p><button type="button" className={css.button} disabled={reloading || busy} onClick={reload}>{reloading ? 'Loading…' : 'Load latest and keep my edits'}</button></div>}
     <fieldset className={css.fields} disabled={busy || reloading || (submission && !actions.edit)}>
       {field('name', 'Product name', { maxLength: 180 })}
+      {field('discountPercent', 'Discount (%)', { type: 'number', min: 0, max: 99, step: 1, placeholder: '0' })}
       <label className={css.field}>Description<textarea className={css.textarea} rows={6} maxLength={10000} {...register('description')} aria-invalid={!!errors.description} />{errors.description && <span className={css.error} role="alert">{errors.description.message}</span>}</label>
-      <div className={css.row}>{field('price', 'Price (£)', { type: 'number', min: 0, max: 10000000, step: '.01' })}{field('inStock', 'Stock', { type: 'number', min: 0, max: 1000000, step: 1 })}</div>
+      <div className={css.row}>{field('price', 'Price (€)', { type: 'number', min: 0, max: 10000000, step: '.01' })}{field('inStock', 'Stock', { type: 'number', min: 0, max: 1000000, step: 1 })}</div>
       <div className={css.row}>
         <label className={css.field}>Product type<select className={css.select} {...register('type')}>{PRODUCT_TYPES.map((type) => <option key={type}>{type}</option>)}</select></label>
         <label className={css.field}>Age restriction<select className={css.select} {...register('ageRestriction')}>{['None', '18+', '21+'].map((age) => <option key={age}>{age}</option>)}</select></label>

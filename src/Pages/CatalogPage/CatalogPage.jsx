@@ -1,3 +1,6 @@
+import * as Popover from "@radix-ui/react-popover";
+import CatalogOverview from "../../Components/Product/CatalogOverview.jsx";
+import ProductList from "../../Components/Product/ProductList.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,12 +9,10 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import SearchBar from "../../Components/SearchBar/SearchBar.jsx";
 import { fetchProducts } from "../../../redux/products/operations.js";
 import {
-  catalogAuthors,
   catalogProducts,
   catalogProductGroups,
-  catalogProductTypes,
   fetchedProducts,
-  getProductType,
+
   productsLoading,
   productsRejected,
 } from "../../../redux/products/selectors.js";
@@ -19,11 +20,11 @@ import { getUserImage } from "../../../redux/users/selectors.js";
 import css from "./CatalogPage.module.css";
 
 const catalogTitles = {
-  overview: "Explore the catalog",
+  overview: "Catalog",
   all: "All MoonFox works",
-  popular: "Popular works",
-  collections: "Browse collections",
-  authors: "Artists and their works",
+  popular: "Popular",
+  collections: "Collections",
+  authors: "Artists",
 };
 
 function getCatalogPageType(searchParams) {
@@ -32,77 +33,7 @@ function getCatalogPageType(searchParams) {
     return requestedType;
   }
 
-  const hasFilters = ["search", "author", "collection", "productType", "sort"].some(
-    (filter) => searchParams.get(filter)?.trim(),
-  );
-  return hasFilters ? "all" : "overview";
-}
-
-function ProductCard({ product, location }) {
-  return (
-    <li className={css.productCard}>
-      <Link
-        to={`/products/${product._id}`}
-        state={{ from: location }}
-        className={css.productImageLink}
-      >
-        <img
-          src={product.images?.[0] || "/images/product-placeholder.svg"}
-          alt={product.name}
-          className={css.productImage}
-          loading="lazy"
-        />
-      </Link>
-
-      <div className={css.productInfo}>
-        <Link
-          to={`/catalog?${new URLSearchParams({ productType: getProductType(product) })}`}
-          state={{ from: location }}
-          className={css.productType}
-        >
-          {getProductType(product)}
-        </Link>
-        <Link
-          to={`/products/${product._id}`}
-          state={{ from: location }}
-          className={css.productNameLink}
-        >
-          <h2 className={css.productName}>{product.name}</h2>
-        </Link>
-
-        <div className={css.productMeta}>
-          <Link
-            to={`/profile/${encodeURIComponent(product.author?.username || "")}`}
-            state={{ from: location }}
-          >
-            {product.author?.username || "Unknown artist"}
-          </Link>
-          <Link
-            to={`/catalog?collection=${encodeURIComponent(product.collectionName?.name || "")}`}
-            state={{ from: location }}
-          >
-            {product.collectionName?.name || "Independent work"}
-          </Link>
-        </div>
-      </div>
-    </li>
-  );
-}
-
-function ProductList({ products, location, grouped = false }) {
-  return (
-    <ul
-      className={`${css.productsList} ${grouped ? css.groupProductsList : ""}`}
-    >
-      {products.map((product) => (
-        <ProductCard
-          key={product._id}
-          product={product}
-          location={location}
-        />
-      ))}
-    </ul>
-  );
+  return "overview";
 }
 
 function CatalogGroup({ group, type, location }) {
@@ -126,15 +57,14 @@ function CatalogGroup({ group, type, location }) {
         }`}
       >
         {banner && <img src={banner} alt="" className={css.groupCover} />}
-        {isAuthor && (
-          profilePhoto ? (
+        {isAuthor &&
+          (profilePhoto ? (
             <img src={profilePhoto} alt="" className={css.groupAvatar} />
           ) : (
             <span className={css.groupAvatarFallback} aria-hidden="true">
               {name.charAt(0).toUpperCase()}
             </span>
-          )
-        )}
+          ))}
 
         <div className={css.groupHeading}>
           <p>{isAuthor ? "Artist" : "Collection"}</p>
@@ -148,45 +78,37 @@ function CatalogGroup({ group, type, location }) {
   );
 }
 
-function CatalogOverview({ authors, productTypes, location }) {
-  const cards = [
-    ...authors.map((author) => ({
-      key: `author-${author._id}`,
-      image: getUserImage(author.avatar, 2),
-      title: author.username,
-      label: `View works by ${author.username}`,
-      to: `/catalog?${new URLSearchParams({ author: author.username })}`,
-    })),
-    ...productTypes.map((type) => ({
-      key: `type-${type.name}`,
-      title: type.name,
-      label: `Shop ${type.name}`,
-      to: `/catalog?${new URLSearchParams({ productType: type.name })}`,
-    })),
-    {
-      key: "all-products",
-      title: "All products",
-      label: "All products",
-      to: "/catalog?type=all",
-    },
-  ];
+const sortOptions = [
+  { value: "", label: "Most popular" },
+  { value: "asc", label: "Price: low to high" },
+  { value: "desc", label: "Price: high to low" },
+];
 
+function CatalogControls({ sort, sale, changeFilter }) {
+  const selected = sortOptions.find((option) => option.value === sort);
   return (
-    <ul className={css.catalogGrid} aria-label="Browse artists and product types">
-      {cards.map((card) => (
-        <li key={card.key}>
-          <Link
-            to={card.to}
-            state={{ from: location }}
-            className={css.catalogCard}
-            aria-label={card.label}
-          >
-            {card.image && <img src={card.image} alt="" className={css.catalogCardImage} loading="lazy" />}
-            <span className={css.catalogCardTitle}>{card.title}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <Popover.Root>
+      <Popover.Trigger className={css.sortTrigger}>
+        {selected.label}{sale && " · On sale"}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content className={css.sortPanel} align="end" sideOffset={6}
+          collisionPadding={12} aria-label="Sort and filter products">
+          {sortOptions.map(({ value, label }) => (
+            <Popover.Close key={value} className={css.sortOption}
+              aria-pressed={sort === value} onClick={() => changeFilter("sort", value)}>
+              {label}
+            </Popover.Close>
+          ))}
+          <div className={css.saleRow}>
+            <button type="button" className={css.sortOption} aria-pressed={sale}
+              onClick={() => changeFilter("sale", sale ? "" : "1")}>
+              On sale
+            </button>
+          </div>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 
@@ -195,17 +117,22 @@ function CatalogPage() {
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const products = useSelector(fetchedProducts);
-  const popularAuthors = useSelector(catalogAuthors);
-  const productTypes = useSelector(catalogProductTypes);
   const isLoading = useSelector(productsLoading);
   const isRejected = useSelector(productsRejected);
+  const sort = ["asc", "desc"].includes(searchParams.get("sort")) ? searchParams.get("sort") : "";
+  const sale = searchParams.get("sale") === "1";
+  function changeFilter(key, value) {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
+  }
   const searchTerm = searchParams.get("search") || "";
   const [pagination, setPagination] = useState({ key: "", count: 20 });
   const loadMoreRef = useRef(null);
   const pageType = getCatalogPageType(searchParams);
   const isOverview = pageType === "overview";
-  const isGroupedCatalog =
-    pageType === "authors" || pageType === "collections";
+  const isGroupedCatalog = pageType === "authors" || pageType === "collections";
   const collectionFilter = searchParams.get("collection") || "";
   const authorFilter = searchParams.get("author") || "";
   const productTypeFilter = searchParams.get("productType") || "";
@@ -216,30 +143,30 @@ function CatalogPage() {
 
   const normalizedFilters = useMemo(
     () => ({
+      sort, sale,
       search: searchTerm.trim().toLowerCase(),
       collection: collectionFilter.trim().toLowerCase(),
       author: authorFilter.trim().toLowerCase(),
       productType: productTypeFilter.trim().toLowerCase(),
     }),
-    [authorFilter, collectionFilter, productTypeFilter, searchTerm],
+    [authorFilter, collectionFilter, productTypeFilter, searchTerm, sort, sale],
   );
 
-  const filteredProducts = useSelector(
-    (state) => catalogProducts(state, normalizedFilters),
+  const filteredProducts = useSelector((state) =>
+    catalogProducts(state, normalizedFilters),
   );
-  const catalogGroups = useSelector(
-    (state) => catalogProductGroups(state, normalizedFilters, pageType),
+  const catalogGroups = useSelector((state) =>
+    catalogProductGroups(state, normalizedFilters, pageType),
   );
 
   const paginationKey = [
-    pageType,
+    pageType, sort, sale,
     normalizedFilters.search,
     normalizedFilters.collection,
     normalizedFilters.author,
     normalizedFilters.productType,
   ].join("|");
-  const visibleCount =
-    pagination.key === paginationKey ? pagination.count : 20;
+  const visibleCount = pagination.key === paginationKey ? pagination.count : 20;
 
   const visibleProducts = useMemo(
     () => filteredProducts.slice(0, visibleCount),
@@ -248,17 +175,7 @@ function CatalogPage() {
   const hasMoreProducts =
     !isGroupedCatalog && visibleCount < filteredProducts.length;
 
-  const handleSearchChange = (nextSearchTerm) => {
-    const nextSearchParams = new URLSearchParams(searchParams);
-
-    if (nextSearchTerm.trim()) {
-      nextSearchParams.set("search", nextSearchTerm);
-    } else {
-      nextSearchParams.delete("search");
-    }
-
-    setSearchParams(nextSearchParams, { replace: true });
-  };
+  const handleSearchChange = (term) => changeFilter("search", term.trim() ? term : "");
 
   useEffect(() => {
     const loadMoreElement = loadMoreRef.current;
@@ -297,9 +214,8 @@ function CatalogPage() {
     ["collection", collectionFilter],
     ["productType", productTypeFilter],
   ].filter(([, value]) => value);
-  const title = activeFilters.length === 1
-    ? activeFilters[0][1]
-    : catalogTitles[pageType];
+  const title =
+    !isOverview && activeFilters.length === 1 ? activeFilters[0][1] : catalogTitles[pageType];
 
   return (
     <section className={css.page}>
@@ -311,12 +227,15 @@ function CatalogPage() {
         <div>
           <p className={css.eyebrow}>Catalog</p>
           {!isOverview && (
-            <Link to="/catalog" className={css.backLink}>← Catalog</Link>
+            <Link to="/catalog" className={css.backLink}>
+              ← Catalog
+            </Link>
           )}
           <h1 className={css.title}>{title}</h1>
           {isOverview && (
             <p className={css.intro}>
-              Discover artists, find your favourite merch, and explore their works.
+              Discover artists, find your favourite merch, and explore their
+              works.
             </p>
           )}
         </div>
@@ -324,6 +243,7 @@ function CatalogPage() {
         <SearchBar value={searchTerm} onChange={handleSearchChange} />
       </div>
 
+      {isOverview && <CatalogOverview />}
       {activeFilters.length > 0 && (
         <div className={css.activeFilters} aria-label="Active filters">
           {activeFilters.map(([key, value]) => {
@@ -340,7 +260,9 @@ function CatalogPage() {
               </Link>
             );
           })}
-          <Link to="/catalog?type=all" className={css.backLink}>Clear filters</Link>
+          <Link to="/catalog" className={css.backLink}>
+            Clear filters
+          </Link>
         </div>
       )}
 
@@ -348,7 +270,7 @@ function CatalogPage() {
         <p className={css.catalogState}>Loading works...</p>
       ) : isRejected ? (
         <p className={css.catalogState}>The catalog could not be loaded.</p>
-      ) : isEmpty ? (
+      ) : isGroupedCatalog && isEmpty ? (
         <p className={css.catalogState}>No works match these filters.</p>
       ) : isGroupedCatalog ? (
         <div className={css.catalogGroups}>
@@ -362,24 +284,14 @@ function CatalogPage() {
           ))}
         </div>
       ) : (
-        <>
-          {isOverview && (
-            <CatalogOverview
-              authors={popularAuthors}
-              productTypes={productTypes}
-              location={location}
-            />
-          )}
-          <section aria-labelledby="catalog-products-title">
-            <div className={css.sectionHeading}>
-              <h2 id="catalog-products-title">{isOverview ? "Popular products" : "Products"}</h2>
-              <span className={css.sectionNote}>
-                {filteredProducts.length} works · Most popular first
-              </span>
-            </div>
-            <ProductList products={visibleProducts} location={location} />
-          </section>
-        </>
+        <section aria-labelledby="catalog-products-title">
+          <div className={css.sectionHeading}>
+            <h2 id="catalog-products-title">Products ({filteredProducts.length})</h2>
+            <CatalogControls sort={sort} sale={sale} changeFilter={changeFilter} />
+          </div>
+          {isEmpty ? <p className={css.catalogState}>No works match these filters.</p>
+            : <ProductList products={visibleProducts} location={location} />}
+        </section>
       )}
 
       {hasMoreProducts && !isRejected && (

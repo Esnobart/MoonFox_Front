@@ -52,12 +52,12 @@ export const refreshUser = createAsyncThunk(
 
 export const updateProfile = createAsyncThunk(
     "users/updateProfile",
-    async ({ username, avatar, artistBanner, catalogBanner }, thunkAPI) => {
+    async ({ username, avatar, artistBanner, catalogBanner, profileBanner }, thunkAPI) => {
         try {
             const userId = thunkAPI.getState().users.user._id;
             const body = new FormData();
             if (username !== undefined) body.append("username", username.trim());
-            for (const [field, file] of Object.entries({ avatar, artistBanner, catalogBanner })) {
+            for (const [field, file] of Object.entries({ avatar, artistBanner, catalogBanner, profileBanner })) {
                 if (file) body.append(field, file, file.name);
             }
 

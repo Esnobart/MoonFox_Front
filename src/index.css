@@ -168,3 +168,9 @@ code {
   padding: 4px 8px;
   background: var(--color-surface-muted);
 }
+
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}

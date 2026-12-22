@@ -1,3 +1,4 @@
+import { ProductPrice } from "../../Components/Product/ProductDisplay.jsx";
 import { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
@@ -63,7 +64,7 @@ function Content() {
         {actions.edit ? <SubmissionForm key={submissionId} submission={submission} onSaved={reload} onBusyChange={setFormBusy} onDirtyChange={setFormDirty} /> : <>
           <div className={css.gallery}>{(product.images || []).map((url, index) => <a key={`${index}-${url}`} href={url} target="_blank" rel="noreferrer"><img src={url} alt={`${product.name || 'Product'}, photo ${index + 1}`} /></a>)}</div>
           <h2>Product details</h2><p className={css.description}>{product.description || 'No description'}</p>
-          <dl className={css.details}>{[['Price', `£${Number(product.price || 0).toFixed(2)}`], ['Stock', product.inStock ?? 0], ['Type', product.type || 'Other'], ['Collection', product.newCollectionName ? product.newCollectionName + ' (new collection)' : product.collectionName?.name || 'Collection unavailable'], ['Age restriction', product.ageRestriction || 'None']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <dl className={css.details}>{[['Price', <ProductPrice product={product} />], ['Stock', product.inStock ?? 0], ['Type', product.type || 'Other'], ['Collection', product.newCollectionName ? product.newCollectionName + ' (new collection)' : product.collectionName?.name || 'Collection unavailable'], ['Age restriction', product.ageRestriction || 'None']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         </>}
       </div>
       <aside className={css.sidebar}>

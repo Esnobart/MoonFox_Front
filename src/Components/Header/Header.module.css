@@ -1,4 +1,5 @@
 .headerContainer {
+    position: relative;
     background-color: var(--color-header);
     padding: 8px clamp(16px, 4vw, 48px);
     width: 100%;
@@ -114,4 +115,24 @@
     .headerLogo { width: 26px; height: 26px; }
     .headerLogoContainer { gap: 4px; }
     .headerButtons { gap: 2px; }
+}
+
+.catalogPanel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: 90;
+    background: var(--color-header);
+    border-block: 1px solid var(--color-border-subtle);
+}
+
+/* Keep the pointer over the menu while crossing the header padding. */
+.catalogPanel::before {
+    content: "";
+    position: absolute;
+    inset: -14px 0 100%;
+}
+
+@media (max-width: 760px) {
+    .catalogMenu .headerLink { display: flex; }
 }

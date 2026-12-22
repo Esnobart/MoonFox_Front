@@ -9,24 +9,16 @@
   color: var(--color-text);
 }
 
-.backButton {
-  margin: 0 0 26px;
-  padding: 0 0 2px;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-}
-
-.backButton:hover {
-  color: var(--color-text);
+.page.withBanner {
+  --banner-height: clamp(120px, 20vw, 285px);
+  padding-top: var(--banner-height);
 }
 
 .profileHeader {
-  padding: 0 0 38px;
+  --bottom-gap: 38px;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: var(--bottom-gap);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -328,7 +320,7 @@
     align-items: stretch;
     flex-direction: column;
     gap: 24px;
-    padding-bottom: 30px;
+    --bottom-gap: 30px;
   }
 
   .profileActions {
@@ -371,3 +363,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+.profileBanner {
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--banner-height));
+  left: 0;
+  width: 100%;
+  /* Fade over the first half of the profile content, excluding its bottom padding. */
+  height: calc(var(--banner-height) + (100% - var(--bottom-gap)) / 2);
+  object-fit: cover;
+  mask-image: linear-gradient(to bottom, black var(--banner-height), transparent 100%);
+}
+.social {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.social:hover { text-decoration: underline; }

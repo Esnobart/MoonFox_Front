@@ -31,6 +31,24 @@ const AdminSubmissionsPage = lazy(() =>
 const SubmissionsPage = lazy(() => import('./Pages/SubmissionsPage/SubmissionsPage.jsx'));
 const SubmissionDetailPage = lazy(() => import('./Pages/SubmissionDetailPage/SubmissionDetailPage.jsx'));
 
+function protectImage(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest("img") || (event.type === "dragstart" && target.closest("a")?.querySelector("img"))) {
+    event.preventDefault();
+    return;
+  }
+  if (event.type === "copy" && !target.closest("input, textarea, [contenteditable]")) {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed) return;
+    const fragment = selection.getRangeAt(0).cloneContents();
+    if (fragment.querySelector("img")) {
+      event.preventDefault();
+      event.clipboardData.setData("text/plain", selection.toString());
+    }
+  }
+}
+
 function App() {
   const { resolvedTheme } = useTheme();
   const dispatch = useDispatch();
@@ -84,7 +102,10 @@ function App() {
   };
 
   return (
-    <div className="appShell">
+    <div className="appShell"
+      onContextMenuCapture={protectImage}
+      onDragStartCapture={protectImage}
+      onCopyCapture={protectImage}>
       <Header
         resetToken={resetToken}
         onResetPasswordSuccess={handleResetPasswordSuccess}

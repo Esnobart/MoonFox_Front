@@ -45,7 +45,10 @@ export const updateProduct = createAsyncThunk(
                 version,
                 name: values.name.trim(),
                 description: values.description.trim(),
-                collectionName: values.collectionName,
+                ...(values.collectionName?.newCollectionName
+                    ? { newCollectionName: values.collectionName.newCollectionName }
+                    : { collectionName: values.collectionName }),
+                discountPercent: values.discountPercent,
                 author: values.author,
                 price: values.price,
                 inStock: values.inStock,

@@ -1,4 +1,7 @@
-import { useSelector } from "react-redux";
+import { useRef, useState } from "react";
+import CatalogOverview from "../Product/CatalogOverview.jsx";
+import { fetchProducts } from "../../../redux/products/operations.js";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import AuthModal from "../Modals/Auth/AuthModal.jsx";
@@ -13,6 +16,46 @@ import {
   userData,
 } from "../../../redux/users/selectors.js";
 import css from "./Header.module.css";
+
+function CatalogMenu() {
+  const dispatch = useDispatch();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const link = useRef(null);
+  const needsProducts = useSelector(({ products }) => !products.loading && !products.products.length);
+
+  function show() {
+    if (!open && needsProducts) dispatch(fetchProducts());
+    setOpen(true);
+  }
+
+  return (
+    <div className={css.catalogMenu}
+      onMouseEnter={show}
+      onMouseLeave={(event) => {
+        if (!event.currentTarget.contains(document.activeElement)) setOpen(false);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          link.current.focus();
+          setOpen(false);
+        }
+      }}>
+      <NavLink ref={link} to="/catalog" state={{ from: location }}
+        className={css.headerLink} aria-expanded={open} onFocus={show} onClick={() => setOpen(false)}>
+        Catalog
+      </NavLink>
+      {open && (
+        <div className={css.catalogPanel}>
+          <CatalogOverview compact onSelect={() => setOpen(false)} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Header({ resetToken, onResetPasswordSuccess }) {
   const location = useLocation();
@@ -33,13 +76,7 @@ function Header({ resetToken, onResetPasswordSuccess }) {
         <NavLink to="/" end state={{ from: location }} className={css.headerLink}>
           Home
         </NavLink>
-        <NavLink
-          to="/catalog"
-          state={{ from: location }}
-          className={css.headerLink}
-        >
-          Catalog
-        </NavLink>
+        <CatalogMenu />
         <NavLink to="/about" state={{ from: location }} className={css.headerLink}>
           About
         </NavLink>

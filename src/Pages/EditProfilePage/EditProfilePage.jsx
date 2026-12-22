@@ -33,6 +33,7 @@ function ProfileEditForm({ user }) {
       avatar: getUserImage(user.avatar)
         ? { url: getUserImage(user.avatar) }
         : null,
+      profileBanner: getUserImage(user.avatar, 3) ? { url: getUserImage(user.avatar, 3) } : null,
       artistBanner: getUserImage(user.avatar, 1)
         ? { url: getUserImage(user.avatar, 1) }
         : null,
@@ -47,6 +48,7 @@ function ProfileEditForm({ user }) {
     avatar,
     artistBanner,
     catalogBanner,
+    profileBanner,
   }) => {
     clearErrors("root.server");
 
@@ -57,6 +59,7 @@ function ProfileEditForm({ user }) {
           avatar: avatar?.file,
           artistBanner: artistBanner?.file,
           catalogBanner: catalogBanner?.file,
+          profileBanner: profileBanner?.file,
         }),
       ).unwrap();
 
@@ -121,9 +124,10 @@ function ProfileEditForm({ user }) {
             </div>
           </div>
         </div>
-        {user.role === "Creator" && (
+        {["Creator", "Admin"].includes(user.role) && (
           <div className={css.bannerFields}>
             {[
+              ["profileBanner", "Profile banner", "Shown above your profile. A wide image works best."],
               [
                 "artistBanner",
                 "Artist catalog banner",
@@ -134,7 +138,7 @@ function ProfileEditForm({ user }) {
                 "General catalog banner",
                 "Shown on your card in the main catalog.",
               ],
-            ].map(([name, label, hint]) => (
+            ].filter(([name]) => user.role === "Creator" || name === "profileBanner").map(([name, label, hint]) => (
               <Controller
                 key={name}
                 name={name}

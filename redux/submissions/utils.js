@@ -13,7 +13,7 @@ export const submissionDefaults = (submission) => {
   const product = submission?.product || {};
   return {
     name: product.name || '', description: product.description || '',
-    price: product.price ?? '', inStock: product.inStock ?? 0,
+    price: product.price ?? '', discountPercent: product.discountPercent ?? 0, inStock: product.inStock ?? 0,
     collectionName: product.newCollectionName ? { newCollectionName: product.newCollectionName } : relationId(product.collectionName),
     type: product.type || 'Other', ageRestriction: product.ageRestriction || 'None',
     images: (product.images || []).map((url, index) => ({ id: `saved-${index}`, url })),
@@ -25,7 +25,7 @@ export function submissionPayload(values, version) {
   for (const field of ['name', 'description', 'type', 'ageRestriction']) {
     if (values[field] !== undefined) data[field] = values[field].trim();
   }
-  for (const field of ['price', 'inStock']) {
+  for (const field of ['price', 'discountPercent', 'inStock']) {
     if (values[field] !== '' && values[field] !== undefined) data[field] = Number(values[field]);
   }
   if (values.collectionName?.newCollectionName !== undefined) {
@@ -46,6 +46,8 @@ export function validateSubmission(values, complete) {
     const name = normalizeCollectionName(values.collectionName.newCollectionName);
     if (!name || name.length > MAX_COLLECTION_NAME_LENGTH) errors.collectionName = 'Enter a collection name of 1-120 characters.';
   }
+  const discount = Number(values.discountPercent ?? 0);
+  if (!Number.isInteger(discount) || discount < 0 || discount > 99) errors.discountPercent = 'Use a whole number from 0 to 99.';
   const price = Number(values.price);
   if ((complete && values.price === '') || (values.price !== '' && (!Number.isFinite(price) || price < 0 || price > 10000000 || Math.abs(price * 100 - Math.round(price * 100)) > .000001))) errors.price = 'Enter a price from 0 to 10,000,000 with at most two decimal places.';
   const stock = Number(values.inStock);

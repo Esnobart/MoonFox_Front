@@ -57,6 +57,27 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
+.wishlist {
+  flex-shrink: 0;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.wishlist > h3 {
+  margin: 0;
+  padding: 20px 28px 0;
+  font-size: 18px;
+}
+
+.wishlist > h3 span {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wishlist .basketItem:last-child { border-bottom: 0; }
+
 .title {
   margin: 0;
   color: var(--color-text);
@@ -98,13 +119,15 @@
 }
 
 .dialogBody {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .emptyState {
-  min-height: 100%;
+  flex: 1 0 auto;
   padding: 48px 28px;
   display: grid;
   align-content: center;
@@ -125,6 +148,7 @@
 }
 
 .basketList {
+  flex-shrink: 0;
   margin: 0;
   padding: 0 28px;
   list-style: none;
@@ -205,6 +229,7 @@
 
 .productActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -284,10 +309,8 @@
   font-size: 11px;
 }
 
+.addButton,
 .continueButton {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 18px;
   border: 1px solid var(--color-action);
   background: var(--color-action);
   color: var(--color-action-text);
@@ -300,6 +323,26 @@
     border-color 160ms ease;
 }
 
+.continueButton {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 18px;
+}
+
+.addButton {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.addButton:disabled {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+.addButton:hover:not(:disabled),
 .continueButton:hover {
   border-color: var(--color-action-hover);
   background: var(--color-action-hover);
@@ -309,7 +352,10 @@
   .dialogHeader {
     min-height: 80px;
     padding: 18px;
+    gap: 10px;
   }
+
+  .wishlist > h3 { padding-inline: 18px; }
 
   .basketList {
     padding: 0 18px;

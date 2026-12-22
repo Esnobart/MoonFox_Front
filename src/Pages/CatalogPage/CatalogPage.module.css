@@ -59,10 +59,99 @@
   line-height: 1.2;
 }
 
-.sectionNote {
-  flex-shrink: 0;
-  color: var(--color-text-secondary);
-  font-size: 12px;
+.sortTrigger,
+.sortOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sortTrigger {
+  min-width: 190px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.sortTrigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -4px 2px 0 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.sortTrigger[data-state="open"]::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.sortTrigger:hover, .sortTrigger[data-state="open"] { border-color: var(--color-accent); }
+.sortPanel {
+  box-sizing: border-box;
+  z-index: 100;
+  width: max(212px, var(--radix-popover-trigger-width));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  padding: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-popover);
+}
+
+.sortOption { width: 100%; }
+.sortOption:hover, .sortOption:focus-visible { background: var(--color-surface-hover); }
+.sortOption[aria-pressed="true"] {
+  background: var(--color-highlight);
+  color: var(--color-accent);
+}
+.sortOption[aria-pressed="true"]::after { content: "\2713"; }
+.saleRow {
+  border-top: 1px solid var(--color-border-subtle);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.sectionHeading { flex-wrap: wrap; }
+.cardPrice { grid-column: 1 / -1; align-self: end; font-size: 16px; }
+.compactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 142px), 1fr));
+  gap: clamp(16px, 1.6vw, 28px) clamp(18px, 2.2vw, 38px);
+  margin: 0;
+  padding: 24px clamp(16px, 4vw, 48px) 32px;
+  list-style: none;
+  max-height: 70dvh;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.compactGrid .catalogCard {
+  aspect-ratio: auto;
+  min-height: clamp(92px, 7vw, 126px);
+  height: 100%;
+}
+
+@media (max-width: 480px) {
+  .compactGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+
+.catalogCard[aria-pressed="true"] {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .catalogGrid {
@@ -80,6 +169,8 @@
 }
 
 .catalogCard {
+  font: inherit;
+  cursor: pointer;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -223,14 +314,7 @@
   display: block;
 }
 
-.productImage {
-  width: 100%;
-  aspect-ratio: 1;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  background-color: var(--color-image-bg);
-}
+
 
 .productInfo {
   min-height: 76px;

@@ -1,12 +1,15 @@
+import ProductList from "../../Components/Product/ProductList.jsx";
+import { ProductPrice } from "../../Components/Product/ProductDisplay.jsx";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { fetchProductById } from "../../../redux/products/operations.js";
+import { fetchProductById, fetchProducts } from "../../../redux/products/operations.js";
 import {
   fetchedTempProduct,
+  relatedProducts,
   getProductType,
   productLoading,
   productRejected,
@@ -28,7 +31,6 @@ import { addGuestBasketProduct } from "../../utils/guestBasket.js";
 import css from "./ProductPage.module.css";
 import ProductReviews from "./ProductReviews.jsx";
 
-const formatPrice = (price) => `€${Number(price || 0).toFixed(2)}`;
 
 const getProductId = (product) =>
   typeof product === "string" ? product : product?._id;
@@ -44,6 +46,10 @@ function ProductPage() {
   });
   const [photoState, setPhotoState] = useState({ productId: null, url: null });
   const product = useSelector(fetchedTempProduct);
+  const related = useSelector(relatedProducts);
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, [dispatch]);
   const images = product?.images ?? [];
   const activePhoto =
     photoState.productId === productId && images.includes(photoState.url)
@@ -253,7 +259,7 @@ function ProductPage() {
 
           <aside className={css.buyPanel}>
             <div>
-              <p className={css.price}>{formatPrice(product.price)}</p>
+              <p className={css.price}><ProductPrice product={product} /></p>
               <p className={product.inStock > 0 ? css.stock : css.soldOut}>
                 {product.inStock > 0
                   ? `${product.inStock} in stock`
@@ -302,15 +308,11 @@ function ProductPage() {
                 disabled={isUserActionLoading}
                 onClick={handleWishlistToggle}
               >
-                {isSaved ? "Saved" : "Save"}
+                {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
               </button>
             </div>
 
             <dl className={css.detailsList}>
-              <div>
-                <dt>Product ID</dt>
-                <dd>{product._id}</dd>
-              </div>
               <div>
                 <dt>Availability</dt>
                 <dd>
@@ -322,11 +324,21 @@ function ProductPage() {
             </dl>
           </aside>
           <ProductReviews
-            key={product._id + ":" + (isLogged && !authIsRefreshing ? user._id : "guest")}
+            key={
+              product._id +
+              ":" +
+              (isLogged && !authIsRefreshing ? user._id : "guest")
+            }
             product={product}
             viewer={isLogged && !authIsRefreshing ? user : null}
             refreshing={authIsRefreshing}
           />
+          {related.length > 0 && (
+            <section className={css.related}>
+              <h2>You may also like…</h2>
+              <ProductList products={related} location={location} />
+            </section>
+          )}
         </article>
       )}
     </section>

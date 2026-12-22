@@ -1,3 +1,4 @@
+import CollectionSelect from "../../Components/Submissions/CollectionSelect/CollectionSelect.jsx";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Controller, useForm } from "react-hook-form";
@@ -13,7 +14,6 @@ import {
 } from "../../../redux/products/operations.js";
 import {
   fetchedAuthors,
-  fetchedCollections,
   fetchedTempProduct,
   getProductType,
   PRODUCT_TYPES,
@@ -61,17 +61,7 @@ function ProductEditForm({ product, optionsRejected }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const authors = useSelector(fetchedAuthors);
-  const collections = useSelector(fetchedCollections);
   const relationFields = [
-    {
-      name: "collectionName",
-      label: "Collection",
-      labelKey: "name",
-      options: includeCurrentOption(collections, product.collectionName),
-      placeholder: "Search collections...",
-      emptyMessage: "No collections found",
-      requiredMessage: "Choose a collection.",
-    },
     {
       name: "author",
       label: "Author",
@@ -97,6 +87,7 @@ function ProductEditForm({ product, optionsRejected }) {
       collectionName: product.collectionName?._id ?? "",
       author: product.author?._id ?? "",
       price: product.price ?? 0,
+      discountPercent: product.discountPercent ?? 0,
       inStock: product.inStock ?? 0,
       popular: product.popular ?? 0,
       ageRestriction: product.ageRestriction ?? "None",
@@ -210,6 +201,13 @@ function ProductEditForm({ product, optionsRejected }) {
         </label>
 
         <div className={css.relationFields}>
+          <Controller name="collectionName" control={control} rules={{ required: "Choose a collection." }}
+            render={({ field, fieldState }) => (
+              <CollectionSelect value={field.value} onChange={field.onChange} onBlur={field.onBlur}
+                inputRef={field.ref} initialCollection={product.collectionName}
+                disabled={isSubmitting} error={fieldState.error?.message} direct />
+            )}
+          />
           {relationFields.map((relation) => (
             <div key={relation.name} className={css.field}>
               <label
@@ -277,6 +275,15 @@ function ProductEditForm({ product, optionsRejected }) {
 
         <div className={css.numberFields}>
           <div className={css.field}>
+            <label htmlFor="discount" className={css.fieldLabel}>Discount (%)</label>
+            <input id="discount" className={css.input} type="number" min="0" max="99" step="1"
+              {...register("discountPercent", {
+                setValueAs: (v) => Number(v),
+                validate: (v) => (Number.isInteger(v) && v >= 0 && v <= 99) || "Use a whole number from 0 to 99.",
+              })} />
+            {errors.discountPercent && <span className={css.fieldError} role="alert">{errors.discountPercent.message}</span>}
+          </div>
+          <div className={css.field}>
             <label htmlFor="product-price" className={css.fieldLabel}>Price (€)</label>
             <input
               id="product-price"
@@ -289,8 +296,8 @@ function ProductEditForm({ product, optionsRejected }) {
               {...register("price", {
                 valueAsNumber: true,
                 validate: (value) =>
-                  (Number.isFinite(value) && value >= 0) ||
-                  "Enter a price of 0 or more.",
+                  (value >= 0 && value <= 10000000 && Math.abs(value * 100 - Math.round(value * 100)) < 0.000001) ||
+                  "Use a price from 0 to 10,000,000 with up to two decimal places.",
               })}
             />
             {errors.price && (
