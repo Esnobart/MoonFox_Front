@@ -66,7 +66,7 @@ export const updateProfile = createAsyncThunk(
 
             if (user?._id !== userId || typeof user?.username !== "string" ||
                 !user.username.trim() || !Array.isArray(user.avatar) ||
-                user.avatar.length > 3 || !user.avatar.every((image) => image === null || typeof image === "string")) {
+                user.avatar.length > 4 || !user.avatar.every((image) => image === null || typeof image === "string")) {
                 return thunkAPI.rejectWithValue("Could not save your profile. Please try again.");
             }
 
