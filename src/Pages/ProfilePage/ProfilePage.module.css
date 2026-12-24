@@ -1,10 +1,11 @@
-.page,
+.page > *,
 .state {
   width: min(1180px, calc(100% - 32px));
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .page {
+  container-type: inline-size;
   padding: 40px 0 76px;
   color: var(--color-text);
 }
@@ -286,7 +287,7 @@
 
 .memberNote {
   min-height: 220px;
-  margin: 0;
+  margin-block: 0;
   display: grid;
   place-items: center;
   color: var(--color-text-secondary);
@@ -368,12 +369,22 @@
   position: absolute;
   z-index: -1;
   top: calc(-1 * var(--banner-height));
-  left: 0;
-  width: 100%;
-  /* Fade over the first half of the profile content, excluding its bottom padding. */
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100cqw, 1480px);
   height: calc(var(--banner-height) + (100% - var(--bottom-gap)) / 2);
   object-fit: cover;
-  mask-image: linear-gradient(to bottom, black var(--banner-height), transparent 100%);
+  --bottom-fade: linear-gradient(to bottom, black var(--banner-height), transparent 100%);
+  mask-image: var(--bottom-fade);
+}
+
+@container (min-width: 1180px) {
+  .profileBanner {
+    --edge: min(150px, (100cqw - 1180px) / 2);
+    mask-image: var(--bottom-fade),
+      linear-gradient(to right, transparent, black var(--edge), black calc(100% - var(--edge)), transparent);
+    mask-composite: intersect;
+  }
 }
 .social {
   display: inline-block;
